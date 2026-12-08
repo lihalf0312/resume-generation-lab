@@ -1,6 +1,6 @@
 # First Windows trial · Windows 首次试用
 
-These steps use 0.2.0-v9.3-windows-test. Start with the included fictional case. It has a JD, education, project and work history, a matched target binding, and a hand-written response for each language. It exercises a full page without paid model calls. Its facts are invented for testing.
+These steps use 0.2.1-windows-preview. Start with the included fictional case. It has a JD, education, project and work history, a matched target binding, and a hand-written response for each language. It exercises a full page without paid model calls. Its facts are invented for testing.
 
 For your own private run, prepare the original JD and the target role, desired language, confirmed employer and project names, dates, your own contribution, and the scope of any results. Tell the agent which facts are uncertain or should be omitted. Keep your materials, names and documents in a separate task folder. The agent creates the local input files and asks about material gaps.
 

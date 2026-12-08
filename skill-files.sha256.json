@@ -1,5 +1,5 @@
 {
-  "SKILL.md": "52142dc5316a161bea148443f900eefbc443bb833cae8a63eff43323148bfca3",
+  "SKILL.md": "c2bd7b0bea2be645aa7f3d178ad42152a24104cb70c11b3d4283edb79e77fd9e",
   "agents/openai.yaml": "62ab0770da749c062934d4b803cb796d9fbd349438e997355976b7dff8f43b7e",
   "examples/README.md": "6c54efea87c9d8d6e0489986e33fbe5c0781dd2345ca2b88cb5f38eba45ec35e",
   "examples/full-fictional/en/response.txt": "2d171b651d4dcc8cf4d12ae9837d0f01bd94dc22e43758aea1312fa15f41c4ba",
@@ -7,6 +7,7 @@
   "examples/full-fictional/source.json": "4bc5d1b0a32e5a6266d7eebb5fba642d327397fe55db8c50a52fd5337bf0bfe5",
   "examples/full-fictional/zh/response.txt": "efa4eeae8affb8c4da69f3f8855b8b5a9cb741d65e7c97138266171d71161a0e",
   "examples/full-fictional/zh/target.json": "d66cba2fc9f265198ab7efcdf91690964e18522a93796ed1f79dbfd7a2c27b33",
+  "references/offline-review.md": "5c49531aef98038d7dd83269197dddd3725de57c1f37187925a6c7cad29b29ec",
   "references/start.md": "0ad0e456c01105e85f06ba2455efb989b7f31a66fdf57c916a6fab9c68c1bd9e",
   "references/workflow.md": "ad6bc666520dd2604e34472e2b18f6f8c419301141647ba0a96d0e75c71b211e",
   "runtime/HOST_FIRST_RUN.md": "8574c0d034c906645fc3e02ee08df7cb1e195753667d521d567fc62d5b2588e6",
@@ -98,5 +99,6 @@
   "runtime/vendor/private_runs/unified-bilingual-local-20261109-v1/skill/resume-generation/references/semantic-precision.md": "3965f20113734b1bb7b5523a10a71eefb9ac89c6cea03f8f8026632e0d4038e0",
   "runtime/vendor/private_runs/unified-bilingual-local-20261109-v1/skill/resume-generation/references/source-workflow.md": "5cef8eada26e09fe184e5b0d5d6b54bf234f0c012ad9908109e8ac2945913e87",
   "runtime/vendor/private_runs/unified-bilingual-local-20261109-v1/skill/resume-generation/references/workspace.md": "23b855dde3c57ba53682e6d3470ca99cce78cc8bac7c73ce435f196cb2dc91ec",
-  "runtime/vendor/private_runs/unified-bilingual-local-20261109-v1/skill/resume-generation/references/writing-and-acceptance.md": "3030418150aac70427ff32378d2f4c858274f293f71d9d61b3ca3501e1c06d3a"
+  "runtime/vendor/private_runs/unified-bilingual-local-20261109-v1/skill/resume-generation/references/writing-and-acceptance.md": "3030418150aac70427ff32378d2f4c858274f293f71d9d61b3ca3501e1c06d3a",
+  "scripts/review_offline.py": "22c107dd67c658f08e84d6d3f95fa0135bbd12418b8eb34684b2a4e474183bec"
 }

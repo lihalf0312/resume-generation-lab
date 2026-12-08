@@ -1,6 +1,6 @@
 # Install from the repository URL · 从仓库地址安装
 
-Give the agent the root repository clone URL and the test branch or tag from the maintainer. For a GitHub page ending in /tree/… or /blob/…, use the root clone URL and obtain the exact ref separately. If the maintainer also gives a full commit SHA, check that the selected ref resolves to it. Use a desktop agent that can read and write local files and run commands.
+Give the agent the root repository clone URL; no branch or tag is required for the current release. For a GitHub page ending in /tree/… or /blob/…, use the root clone URL and obtain the exact ref separately. If the maintainer also gives a full commit SHA, check that the selected ref resolves to it. Use a desktop agent that can read and write local files and run commands.
 
 ## Resolve, verify and install
 
@@ -9,10 +9,10 @@ The PowerShell example below uses a fresh local skill directory for the first tr
 Set the input variables at the top of the example. $Python is a path to an existing Python 3.10+ executable. When Windows provides Python through the py launcher, run py -3 -c "import sys; print(sys.executable)" and use the path it prints. The default branch is used when $TrialRef is empty. Set $ExpectedCommit when the maintainer supplied a full SHA.
 
 ~~~powershell
-$RepoUrl = '<root repository clone URL>'
+$RepoUrl = 'https://github.com/lihalf0312/resume-generation-lab.git'
 $TrialRef = ''
 $ExpectedCommit = ''
-$TrialBase = '<new short local directory>'
+$TrialBase = Join-Path $HOME 'rg-trial'  # choose an unused, short path
 $Python = '<full path to Python 3.10 or newer>'
 $Checkout = Join-Path $TrialBase 'checkout'
 $SkillsRoot = Join-Path $TrialBase 'skills'
@@ -42,8 +42,8 @@ function Get-CheckoutFile($RelativePath) {
 }
 
 $Manifest = Get-Content -LiteralPath (Get-CheckoutFile 'install-manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json
-if ($Manifest.schema -ne 'agent-skill-install-manifest-v1' -or $Manifest.version -ne '0.2.0-v9.3-windows-test' -or $Manifest.skill_path -ne 'skills/resume-generation-bilingual') { throw 'This is not the requested bilingual v9.3 test snapshot.' }
-if ($Manifest.archive_path -ne 'resume-generation-bilingual-0.2.0-v9.3-windows-test.zip' -or $Manifest.installer_path -ne 'scripts/install_local.py') { throw 'Unexpected archive or installer path in the manifest.' }
+if ($Manifest.schema -ne 'agent-skill-install-manifest-v1' -or $Manifest.version -ne '0.2.1-windows-preview' -or $Manifest.skill_path -ne 'skills/resume-generation-bilingual') { throw 'This is not the documented bilingual preview snapshot.' }
+if ($Manifest.archive_path -ne 'resume-generation-bilingual-0.2.1-windows-preview.zip' -or $Manifest.installer_path -ne 'scripts/install_local.py') { throw 'Unexpected archive or installer path in the manifest.' }
 $Archive = Get-CheckoutFile $Manifest.archive_path
 $Installer = Get-CheckoutFile $Manifest.installer_path
 if ((Get-FileHash -LiteralPath $Archive -Algorithm SHA256).Hash -ine $Manifest.archive_sha256) { throw 'Skill ZIP SHA-256 mismatch.' }
@@ -73,3 +73,26 @@ The installer preserves existing versions and supports --verify-only. Read the i
 The validated Windows route uses desktop Word. The runtime does not automatically install software, switch renderers, substitute fonts or change system settings. Report actual document paths only when they exist. Keep dependency diagnostics private.
 
 中文简要步骤：先从仓库根地址定位试用分支或标签，再核对提交、安装器和技能 ZIP 的哈希。可先在短临时目录试用，之后再按当前宿主的支持路径验证发现。缺少 Python 时可先做文本稿。缺少 Word、字体或渲染依赖时，试用流程会停在文本准备和绑定。
+
+## macOS / Linux skill-only install
+
+Use an existing Python 3.10+ and Git. Read the exact checked-out installer before running it. Substitute your agent's supported skills directory if it is not Codex. Do not overwrite an existing install.
+
+    git clone https://github.com/lihalf0312/resume-generation-lab.git
+    cd resume-generation-lab
+    git rev-parse HEAD
+    python3 -B - <<'PY'
+    import hashlib, json, pathlib, subprocess, sys
+    m=json.load(open('install-manifest.json',encoding='utf-8'))
+    assert m['schema']=='agent-skill-install-manifest-v1'
+    assert m['skill_name']=='resume-generation-bilingual'
+    installer=pathlib.Path('scripts/install_local.py')
+    archive=pathlib.Path('resume-generation-bilingual-0.2.1-windows-preview.zip')
+    assert (str(archive),installer.as_posix())==(m['archive_path'],m['installer_path'])
+    for p,key in ((archive,'archive_sha256'),(installer,'installer_sha256')):
+        assert hashlib.sha256(p.read_bytes()).hexdigest()==m[key]
+    subprocess.run([sys.executable,'-B',str(installer),'--archive',str(archive),'--sha256',
+      m['archive_sha256'],'--skills-dir',str(pathlib.Path.home()/'.codex'/'skills')],check=True)
+    PY
+
+Refresh or start a new agent session after installation so it can discover the skill. On a non-Windows machine, installation and local text/audit work are distinct from Word rendering; this release does not claim native Word functionality there.

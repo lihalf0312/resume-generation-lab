@@ -1,6 +1,6 @@
 # Validation · 验收记录
 
-Version 0.2.0-v9.3-windows-test. Windows trial candidate for maintainer publication.
+Version 0.2.1-windows-preview. Windows preview. Prior v9.3 engine-validation data are labeled below; they are not a release acceptance score for this update. The optional new checker requires source review and does not automatically make the native output final.
 
 | Check | Result |
 | --- | --- |
@@ -12,4 +12,4 @@ Version 0.2.0-v9.3-windows-test. Windows trial candidate for maintainer publicat
 
 The Windows check used existing desktop Word, Python and licensed fonts. WSL was used for offline regression. Public GitHub download, live agent discovery, clean-machine setup, macOS and live use on real application materials remain separate checks. The local file-evidence tests cover the exercised per-file behavior.
 
-v9.3 修复 Word 渲染中的中文等长标签与冒号漂移，并合并完全相同的对齐警报。真实短末行、加粗证据和视觉审核仍按原门禁处理。推送后请核验真实地址下载及宿主发现。
+此前 v9.3 修复 Word 渲染中的中文等长标签与冒号漂移，并合并完全相同的对齐警报。真实短末行、加粗证据和视觉审核仍按原门禁处理。推送后请核验真实地址下载及宿主发现。
