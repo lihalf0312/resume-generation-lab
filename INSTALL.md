@@ -42,8 +42,8 @@ function Get-CheckoutFile($RelativePath) {
 }
 
 $Manifest = Get-Content -LiteralPath (Get-CheckoutFile 'install-manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json
-if ($Manifest.schema -ne 'agent-skill-install-manifest-v1' -or $Manifest.version -ne '0.2.1-windows-preview' -or $Manifest.skill_path -ne 'skills/resume-generation-bilingual') { throw 'This is not the documented bilingual preview snapshot.' }
-if ($Manifest.archive_path -ne 'resume-generation-bilingual-0.2.1-windows-preview.zip' -or $Manifest.installer_path -ne 'scripts/install_local.py') { throw 'Unexpected archive or installer path in the manifest.' }
+if ($Manifest.schema -ne 'agent-skill-install-manifest-v1' -or $Manifest.version -ne '0.2.2-windows-preview' -or $Manifest.skill_path -ne 'skills/resume-generation-bilingual') { throw 'This is not the documented bilingual preview snapshot.' }
+if ($Manifest.archive_path -ne 'resume-generation-bilingual-0.2.2-windows-preview.zip' -or $Manifest.installer_path -ne 'scripts/install_local.py') { throw 'Unexpected archive or installer path in the manifest.' }
 $Archive = Get-CheckoutFile $Manifest.archive_path
 $Installer = Get-CheckoutFile $Manifest.installer_path
 if ((Get-FileHash -LiteralPath $Archive -Algorithm SHA256).Hash -ine $Manifest.archive_sha256) { throw 'Skill ZIP SHA-256 mismatch.' }
@@ -87,7 +87,7 @@ Use an existing Python 3.10+ and Git. Read the exact checked-out installer befor
     assert m['schema']=='agent-skill-install-manifest-v1'
     assert m['skill_name']=='resume-generation-bilingual'
     installer=pathlib.Path('scripts/install_local.py')
-    archive=pathlib.Path('resume-generation-bilingual-0.2.1-windows-preview.zip')
+    archive=pathlib.Path('resume-generation-bilingual-0.2.2-windows-preview.zip')
     assert (str(archive),installer.as_posix())==(m['archive_path'],m['installer_path'])
     for p,key in ((archive,'archive_sha256'),(installer,'installer_sha256')):
         assert hashlib.sha256(p.read_bytes()).hexdigest()==m[key]

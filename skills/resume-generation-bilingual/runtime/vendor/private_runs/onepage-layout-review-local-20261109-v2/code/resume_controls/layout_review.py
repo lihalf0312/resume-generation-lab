@@ -35,15 +35,12 @@ def evaluate(doc, rendered):
                 ratio = width/available
                 if not number(b.get('ratio')) or abs(b['ratio']-ratio) > .00001:
                     fail('tail_line_ratio_not_bound_to_measured_width', ident); continue
-                status = 'single_line_exempt' if count == 1 else 'passed' if ratio > .5 else 'needs_rewrite'
+                status = 'passed' if .5 <= ratio <= 1 else 'needs_rewrite'
                 assessed.append({'id': ident, 'physical_lines': count, 'last_line': b['last_line'],
                                  'width_pt': width, 'available_width_pt': available, 'ratio': ratio, 'status': status})
                 if status == 'needs_rewrite':
-                    fail('multi_line_tail_not_over_half', ident,
-                         'Rewrite this complete bullet using only source-supported wording, preserving all claim boundaries; re-render. Do not pad short single-line bullets or alter typography.')
-                elif count > 1 and not 2/3 <= ratio <= .8:
-                    preferences.append({'id': ident, 'code': 'tail_outside_preferred_two_thirds_to_four_fifths',
-                                        'ratio': ratio, 'blocking': False, 'do_not_pad_or_remove_limits': True})
+                    fail('bullet_tail_outside_half_to_full', ident,
+                         'Rewrite this complete bullet using only source-supported wording, preserving all claim boundaries; re-render. Use compact wording or a distinct supported detail; do not pad or alter typography.')
     bold = m.get('visual_bold', {})
     if requirements.get('visible_bold'):
         expected_labels = set(rendered.get('label_expected_ids', expected))
@@ -73,7 +70,7 @@ def evaluate(doc, rendered):
     codes = {f['code'] for f in failures}
     return {'status': 'needs_layout_review' if failures else 'passed', 'blocking_findings': failures,
             'preferences': preferences, 'bullet_tails': assessed, 'threshold': .5,
-            'comparison': 'strictly_greater', 'preferred_range': [2/3, .8],
-            'content_rewrite_possible': bool(codes) and codes == {'multi_line_tail_not_over_half'},
+            'comparison': 'inclusive', 'accepted_range': [.5, 1.],
+            'content_rewrite_possible': bool(codes) and codes == {'bullet_tail_outside_half_to_full'},
             'bold_visibility_status': bold.get('status', 'not_required' if not requirements.get('visible_bold') else 'unverified'),
             'not_a_source_factual_pass': True}

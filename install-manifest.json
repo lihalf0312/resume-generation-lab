@@ -1,10 +1,10 @@
 {
-  "archive_path": "resume-generation-bilingual-0.2.1-windows-preview.zip",
-  "archive_sha256": "63bc96fe2e04703f28e73e5964c8fd58363ec8c4f2086d54975cda59a9d0d6f8",
-  "archive_size_bytes": 397111,
+  "archive_path": "resume-generation-bilingual-0.2.2-windows-preview.zip",
+  "archive_sha256": "b2ad0cd92a04169b1b3e881a355de92507523a2274fba0e4d4bbe8a24742e9e2",
+  "archive_size_bytes": 410304,
   "entry": "skills/resume-generation-bilingual/SKILL.md",
   "extra_paid_api_required": false,
-  "file_count": 102,
+  "file_count": 112,
   "file_manifest_path": "skill-files.sha256.json",
   "installer_path": "scripts/install_local.py",
   "installer_sha256": "aaf9dd2a49cf7e41e1e6b4201af40433769227c879b33ec135170948c174ec94",
@@ -20,5 +20,5 @@
   "source_ref_policy": "Resolve the user-selected repository ref to a full commit SHA and fetch all bytes from that exact commit.",
   "trial_guide": "TRIAL.md",
   "validation_report": "VALIDATION.md",
-  "version": "0.2.1-windows-preview"
+  "version": "0.2.2-windows-preview"
 }

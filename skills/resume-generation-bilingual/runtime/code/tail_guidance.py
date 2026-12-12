@@ -121,12 +121,12 @@ def _glyph_profile(pdf, lines):
 
 def _budgets(m, profile):
     w=m['available_width_pt'];n=m['physical_lines'];advance=profile['natural_advance_proxy_pt'];g=profile['median_nonspace_glyph_width_pt']
-    if n==1:return {'single_line_exempt':True,'do_not_pad':True,'recommended_operations':[]}
+    if n==1:return {'single_line_measured':True,'tail_min_pt_inclusive':w*.5,'tail_max_pt_inclusive':w,'requires_real_remeasurement':True,'do_not_pad':True}
     # Removing a line is a compression budget, never a demand to drop a fact.
     first_offset=max(0,m['line_details'][0]['bbox'][0]-m['body_left_pt']);target=(n-1)*w-first_offset;reduction=max(0,advance-target)
     return {'basis':'approximate_natural_glyph_advance_not_character_count','requires_real_remeasurement':True,
-            'same_line_count':{'lines':n,'tail_hard_min_pt_exclusive':w*.5,'tail_preferred_pt':[w*2/3,w*.8],
-                'current_tail_deficit_pt_exclusive':max(0,w*.5-m['width_pt']),
+            'same_line_count':{'lines':n,'tail_min_pt_inclusive':w*.5,'tail_max_pt_inclusive':w,
+                'current_tail_deficit_pt':max(0,w*.5-m['width_pt']),
                 'instruction':'Reorder/compress complete clauses only if all lines remain natural. A deficit is NOT permission to add words; no hard line breaks or reduced line width.'},
             'one_fewer_line':{'target_lines':n-1,'total_natural_advance_ceiling_pt':round(target,4),'observed_first_line_start_offset_pt':round(first_offset,4),
                 'approx_reduction_to_capacity_pt':round(reduction,4),'conservative_reduction_target_pt':round(reduction+w*.025,4),
@@ -165,7 +165,7 @@ def build_tail_guidance(bundle, rendered, source):
     for m in measured:
         ident=m['id'];node=nodes[ident];record=bundle['records'][ident];body=record['body'];profile=_glyph_profile(pdf,m['line_details']);protect=_protections(body,node,record)
         pages=sorted({x['page'] for x in m['line_details']});ratios=[(x['bbox'][2]-x['bbox'][0])/m['available_width_pt'] for x in m['line_details']]
-        status='single_line_exempt' if m['physical_lines']==1 else 'cross_page_review' if len(pages)>1 else 'needs_rewrite' if m['ratio']<=.5 else 'passed'
+        status='cross_page_review' if len(pages)>1 else 'needs_rewrite' if not .5 <= m['ratio'] <= 1 else 'passed'
         item={'id':ident,'label':record['label']+record['colon'],'source_refs':copy.deepcopy(record.get('source_refs',[])),'source_scope_review_required':True,'body':body,'body_sha256':_hash(body),'parent_entry_id':node['parent'],'status':status,
             'measurement':{k:copy.deepcopy(m[k]) for k in ('physical_lines','available_width_pt','width_pt','ratio','last_line','line_details')},
             'all_line_width_ratios':ratios,'pages':pages,'crosses_page_boundary':len(pages)>1,'glyph_profile':profile,
@@ -176,7 +176,7 @@ def build_tail_guidance(bundle, rendered, source):
             feedback.append({k:copy.deepcopy(item[k]) for k in ('id','label','body','body_sha256','parent_entry_id','status','measurement','all_line_width_ratios','pages','budget','protections','opportunities')})
     result={'protocol':PROTOCOL,'status':'ready','binding':binding,'bullets':bullets,'revision_feedback':feedback,
             'page_count':m0.get('pages'),'pagination_rule':'A cross-page bullet remains one bullet, never separate single-line exemptions. Use the full page-capacity review before a tail-only rewrite.',
-            'summary':{'total_bullets':len(bullets),'short_tail_ids':[b['id'] for b in bullets if b['status']=='needs_rewrite'],'cross_page_ids':[b['id'] for b in bullets if b['crosses_page_boundary']],'single_line_exempt_ids':[b['id'] for b in bullets if b['status']=='single_line_exempt']},
+            'summary':{'total_bullets':len(bullets),'short_tail_ids':[b['id'] for b in bullets if b['status']=='needs_rewrite'],'cross_page_ids':[b['id'] for b in bullets if b['crosses_page_boundary']]},
             'rules':['Never add filler, invent facts, remove qualifiers, shrink typography/margins or the width denominator.','Do not force early line breaks or split a bullet into single-line exemptions.','Prefer natural, source-supported concise prose. Safe whole-unit merge/delete requires explicit evidence, not layout pressure.','Re-render every changed candidate and reassess every physical line, page count, factual scope and visible bold.'],
             'limitations':{'model_improvement_verified':False,'automatic_semantic_certification':False,'budgets_are_approximate':True,'source_review_required_for_any_rewrite':True,'not_layout_acceptance':True,'case_gold_used':False,'new_API_calls':0}}
     result['guidance_sha256']=_digest(result)

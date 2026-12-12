@@ -23,12 +23,10 @@ POLICY = ('Use measured pages, overflow and physical text lines, not word limits
           'are indivisible: keep together or remove the entire claim. Do not infer '
           'facts or use keyword substitution. Do not change fonts, margins, spacing '
           'or templates. Return only existing stable-ID patch operations.')
-TAIL_POLICY = ('For each measured multi-line bullet the final physical line must use '
-               'more than half its available body width; two-thirds to four-fifths is '
-               'a preference, not a fact-generation target. Short single-line bullets '
-               'are exempt. Rewrite only with source-supported wording. Do not add '
-               'facts, pad text, delete qualifiers, insert unapproved breaks, shrink '
-               'fonts or change margins/line spacing to satisfy width.')
+TAIL_POLICY = ('For all measured bullet last lines, including single-line bullets, accept 50% to 100% '
+               'of available width, inclusive. Use compact wording or a distinct source-supported '
+               'detail from the same experience. Do not add filler, delete qualifiers, hard-wrap, '
+               'change fonts, margins, or line spacing.')
 
 
 def mechanical(m):

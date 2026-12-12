@@ -130,7 +130,7 @@ def measure_tail_lines(pdf_path, docx_path, rows):
         x0, x1 = min(g['bbox'][0] for g in last), max(g['bbox'][2] for g in last)
         width, count = x1-x0, len(lines)
         ratio = width/available
-        status = 'single_line_exempt' if count == 1 else 'passed' if ratio > .5 else 'needs_rewrite'
+        status = 'passed' if .5 <= ratio <= 1 else 'needs_rewrite'
         # Rebuild visible line text including authored/extracted spaces from raw glyph order.
         def line_text(line):
             positions = [i for i,g in enumerate(glyphs) if g is line[0] or g is line[-1]]
@@ -142,7 +142,7 @@ def measure_tail_lines(pdf_path, docx_path, rows):
             'rendered_text_sha256': text_hash(row['text']), 'layout_only_manual_linebreaks': 'break_source_text' in row,
             'physical_lines': count, 'last_line': line_text(last), 'width_pt': round(width, 6),
             'available_width_pt': round(available, 6), 'body_left_pt': left, 'body_right_pt': right,
-            'ratio': ratio, 'status': status, 'preferred_range_met': count > 1 and 2/3 <= ratio <= .8,
+            'ratio': ratio, 'status': status, 'accepted_range_met': .5 <= ratio <= 1.,
             'line_details': [{'page': line[0]['page'], 'baseline_pt': median(g['origin'][1] for g in line),
                               'text': line_text(line), 'bbox': [min(g['bbox'][0] for g in line), min(g['bbox'][1] for g in line),
                                       max(g['bbox'][2] for g in line), max(g['bbox'][3] for g in line)]} for line in lines]})
@@ -151,8 +151,8 @@ def measure_tail_lines(pdf_path, docx_path, rows):
     expected_ids = [r['id'] for r in rows if r['kind'] == 'bullet']
     complete = not errors and [b['id'] for b in bullets] == expected_ids
     return {'status': 'unverified' if not complete else 'failed' if any(b['status'] == 'needs_rewrite' for b in bullets) else 'passed',
-        'threshold': .5, 'comparison': 'strictly_greater', 'preferred_range': [2/3, .8],
-        'short_single_line_bullets': 'exempt_do_not_pad', 'bullets': bullets, 'errors': errors,
+        'threshold': .5, 'comparison': 'inclusive', 'accepted_range': [.5, 1.],
+        'short_single_line_bullets': 'measure_do_not_pad', 'bullets': bullets, 'errors': errors,
         'mapping_complete': complete, 'pdf_sha256': file_hash(pdf_path), 'docx_sha256': file_hash(docx_path),
         'spacing_adaptations': adaptations,
         'method': 'Ordered rawdict glyph coverage; baseline-grouped physical lines; last non-whitespace glyph bbox union width / actual DOCX continuation-line body width. No estimated string widths or content resync.',

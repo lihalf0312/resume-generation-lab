@@ -1,8 +1,8 @@
 # Bilingual resume skill · 中英双语简历 skill
 
-Windows bilingual preview (0.2.1-windows-preview) for Chinese and English employment resumes. The host assistant selects evidence and drafts from the user’s real background and target job description. The local runtime prepares requests, binds saved responses, renders a reviewable preview and reports what is still pending. No separate API key or paid API call is required.
+Windows bilingual preview (0.2.2-windows-preview) for Chinese and English employment resumes. The host assistant selects evidence and drafts from the user’s real background and target job description. The local runtime prepares requests, binds saved responses, renders a reviewable preview and reports what is still pending. No separate API key or paid API call is required.
 
-This update adds the current public-safe layout and evidence review, including a standalone, offline draft checker. The existing deterministic text and native render pipeline is retained. The experimental scale-test runner, logs and personal samples are not part of this release.
+This update adds the current public-safe layout and evidence review, including the 50%–100% last-line rule, role-specific project selection, and optional local Word/evidence checks. The existing deterministic text and native render pipeline is retained. The experimental scale-test runner, logs and personal samples are not part of this release.
 
 ## Install by giving the agent this repository address
 
